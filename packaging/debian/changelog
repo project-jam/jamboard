@@ -1,4 +1,4 @@
-jamboard (4.3) unstable; urgency=medium
+jamboard (4.4) unstable; urgency=medium
 
   * Fixed the yt-dlp lookup.
   * Text to speech now uses the Sec-MS-GEC v2 token and expands acronyms.

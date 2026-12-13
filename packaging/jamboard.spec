@@ -1,5 +1,5 @@
 %global appname    jamboard
-%global appversion 4.3
+%global appversion 4.4
 
 Name:           %{appname}
 Version:        %{appversion}

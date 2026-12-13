@@ -13,6 +13,7 @@ Source0:        %{appname}-%{appversion}-linux-x86_64.tar.gz
 BuildArch:      x86_64
 
 Requires:       yt-dlp
+Requires:       ffmpeg
 Requires:       mesa-libGL
 Requires:       libglfw
 Requires:       libX11
@@ -20,8 +21,6 @@ Requires:       libXrandr
 Requires:       libXinerama
 Requires:       libXcursor
 Requires:       libXi
-Requires:       ffmpeg-libs
-Requires:       openssl
 
 Recommends:     zenity
 Recommends:     pavucontrol

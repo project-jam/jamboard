@@ -9,7 +9,8 @@ Homepage: https://github.com/project-jam/jamboard
 
 Package: jamboard
 Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends},
+Depends: ${misc:Depends},
+ ffmpeg,
  yt-dlp,
  libglfw3,
  libgl1,
@@ -19,12 +20,6 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
  libxinerama1,
  libxcursor1,
  libxi6,
- libavformat59 | libavformat62,
- libavcodec61 | libavcodec62,
- libavutil59 | libavutil60,
- libswresample4 | libswresample6,
- libswscale7 | libswscale9,
- libssl3,
  zlib1g
 Recommends: zenity
 Suggests: pavucontrol, wireplumber

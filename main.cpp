@@ -10,6 +10,7 @@
 #include "config.h"
 #include "ui.h"
 #include "import.h"
+#include "myinstants.h"
 #include "update_checker.h"
 #include "platform.h"
 
@@ -369,6 +370,7 @@ int main() {
     }
 
     shutdown_ui();
+    myinstants_stop_preview();
     for (auto& s : sounds) stop_sound(*s);
     destroy_all_sound_fx_chains();
     shutdown_audio_routing();

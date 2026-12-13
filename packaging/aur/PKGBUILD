@@ -7,7 +7,7 @@ pkgdesc="A soundboard for streamers - plays audio to your speakers and virtual m
 arch=('x86_64')
 url="https://github.com/project-jam/jamboard"
 license=('MIT')
-depends=('glibc' 'yt-dlp')
+depends=('glibc' 'ffmpeg' 'yt-dlp' 'glfw' 'libglvnd' 'libx11' 'libxrandr' 'libxinerama' 'libxcursor' 'libxi' 'zlib')
 optdepends=(
   'zenity: native file picker'
   'pavucontrol: audio device mixer'

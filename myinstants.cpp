@@ -224,3 +224,15 @@ void myinstants_preview(const MyInstant& item) {
         g_preview_playing = false;
     }).detach();
 }
+
+void myinstants_stop_preview() {
+    g_preview_playing = false;
+#ifdef _WIN32
+    // Stop any async PlaySoundA that is currently playing.
+    PlaySoundA(NULL, NULL, 0);
+#endif
+}
+
+bool myinstants_is_previewing() {
+    return g_preview_playing;
+}

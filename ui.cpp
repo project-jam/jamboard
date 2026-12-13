@@ -1724,6 +1724,10 @@ bool draw_ui() {
                             myinstants_preview(item);
                         }
                         ImGui::SameLine();
+                        if (ImGui::SmallButton("Stop")) {
+                            myinstants_stop_preview();
+                        }
+                        ImGui::SameLine();
                         if (ImGui::SmallButton("Import")) {
                             mi_downloading_idx = i;
                             std::thread([item, i]() {

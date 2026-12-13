@@ -449,30 +449,45 @@ void load_sounds(const std::string& folder)
     if (!std::filesystem::exists(folder))
         std::filesystem::create_directories(folder);
 
+    // Collect matching files first so we can sort them. filesystem iteration
+    // order is unspecified, and we want a deterministic alphabetical list so
+    // imported / drag-dropped sounds show up in a stable, expected order.
+    std::vector<std::filesystem::path> files;
     for (auto& entry : std::filesystem::recursive_directory_iterator(folder))
     {
         if (!entry.is_regular_file()) continue;
 
         auto ext = entry.path().extension().string();
+        // Case-insensitive extension check so .MP3 / .WAV / .OGG are detected too.
+        for (auto& c : ext) c = (char)std::tolower((unsigned char)c);
 
         if (ext == ".mp3" || ext == ".wav" || ext == ".ogg")
-        {
-            auto s = std::make_unique<Sound>();
-            s->name = path_to_utf8(entry.path().stem());
-            s->path = path_to_utf8(entry.path());
+            files.push_back(entry.path());
+    }
 
-            // Compute folder relative to the root sounds/ directory
-            std::string rel = std::filesystem::relative(entry.path(), folder).string();
-            for (auto& c : rel) if (c == '\\') c = '/';
-            auto parent = std::filesystem::path(rel).parent_path().string();
-            s->folder = parent;
+    // Sort by path for a stable, alphabetical ordering.
+    std::sort(files.begin(), files.end(),
+        [](const std::filesystem::path& a, const std::filesystem::path& b) {
+            return a.string() < b.string();
+        });
 
-            ma_decoder_config cfg = ma_decoder_config_init(ma_format_f32, 0, 0);
-            if (ma_decoder_init_file(short_path(s->path).c_str(), &cfg, &s->vis_decoder) == MA_SUCCESS)
-                s->vis_ready = true;
+    for (auto& path : files)
+    {
+        auto s = std::make_unique<Sound>();
+        s->name = path_to_utf8(path.stem());
+        s->path = path_to_utf8(path);
 
-            sounds.push_back(std::move(s));
-        }
+        // Compute folder relative to the root sounds/ directory
+        std::string rel = std::filesystem::relative(path, folder).string();
+        for (auto& c : rel) if (c == '\\') c = '/';
+        auto parent = std::filesystem::path(rel).parent_path().string();
+        s->folder = parent;
+
+        ma_decoder_config cfg = ma_decoder_config_init(ma_format_f32, 0, 0);
+        if (ma_decoder_init_file(short_path(s->path).c_str(), &cfg, &s->vis_decoder) == MA_SUCCESS)
+            s->vis_ready = true;
+
+        sounds.push_back(std::move(s));
     }
 }
 

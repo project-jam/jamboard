@@ -2,5 +2,10 @@ jamboard (4.3) unstable; urgency=medium
 
   * Fixed the yt-dlp lookup.
   * Text to speech now uses the Sec-MS-GEC v2 token and expands acronyms.
+  * Removed FFmpeg/OpenSSL shared-library linking: ffmpeg_convert_audio and
+    ffmpeg_extract_thumbnail now shell out to the ffmpeg CLI, and OpenSSL is
+    statically linked. The package now depends on ffmpeg + yt-dlp (CLI tools)
+    instead of versioned libav* / libssl* libraries, so it installs and runs
+    on Ubuntu 20.04 and newer without FFmpeg version mismatches.
 
  -- Project Jam <project-jam@users.noreply.github.com>  Tue, 21 Oct 2026 12:00:00 +0000

@@ -12,3 +12,11 @@ override_dh_auto_build:
 
 override_dh_auto_test:
 	# No test suite.
+
+# Keep dependencies loose so the package installs on Ubuntu 20.04+
+# (FFmpeg 4.x / OpenSSL 1.1) as well as 22.04 / 24.04 (FFmpeg 6.x /
+# OpenSSL 3). dh_shlibdeps would otherwise pin strict versions like
+# libavcodec60 (>= 7:6.0) based on what the binary links against.
+override_dh_shlibdeps:
+	# Dependencies are listed explicitly in debian/control with loose
+	# alternatives covering FFmpeg 4.x and 6.x, and OpenSSL 1.1 and 3.

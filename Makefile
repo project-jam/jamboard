@@ -17,7 +17,10 @@ PKGNAME  := jamboard
 
 CXXFLAGS := -DJAMBOARD_VERSION="\"v$(VERSION)\"" -DCPPHTTPLIB_OPENSSL_SUPPORT -std=c++17
 LDFLAGS  :=
-LIBS_DYNAMIC := -lavformat -lavcodec -lavutil -lswresample -lswscale -lssl -lcrypto
+# FFmpeg is not linked; it is invoked as a CLI tool (ffmpeg) at runtime.
+# OpenSSL is statically linked (-l:libssl.a / -l:libcrypto.a) so the
+# binary has no FFmpeg/OpenSSL shared-library version dependency.
+LIBS_DYNAMIC :=
 
 UNAME_S := $(shell uname -s)
 
@@ -28,7 +31,7 @@ ifeq ($(UNAME_S),Linux)
     YTDLP_URL := https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
     CXXFLAGS += -static-libgcc -static-libstdc++
     LIBS = -lglfw -lGL -lpthread -ldl -lm -lX11 -lXrandr -lXinerama -lXcursor -lXi \
-           -lavformat -lavcodec -lavutil -lswresample -lswscale -lssl -lcrypto
+           -l:libssl.a -l:libcrypto.a -l:libzstd.a -l:libz.a
     PKG_BUILD_DEPS := debhelper dh-make debhelper-compat
 else ifeq ($(UNAME_S),Darwin)
     TARGET  := jamboard

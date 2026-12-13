@@ -47,7 +47,7 @@ else
     YTDLP_URL := https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
     CXXFLAGS += -I/ucrt64/include -static-libgcc -static-libstdc++ -mwindows
     LDFLAGS += -L/ucrt64/lib
-    LIBS_STATIC = -lglfw3 -lopengl32 -lgdi32 -lcomdlg32 -lshell32 -lws2_32 -lcrypt32 -lbcrypt -lwinmm
+    LIBS_STATIC = -lglfw3 -lopengl32 -lgdi32 -lcomdlg32 -lshell32 -lws2_32 -lcrypt32 -lbcrypt -lwinmm -l:libssl.a -l:libcrypto.a -l:libzstd.a -l:libz.a
 endif
 
 OBJS := $(OBJDIR)/main.o $(OBJDIR)/audio_engine.o $(OBJDIR)/ui.o $(OBJDIR)/config.o \
